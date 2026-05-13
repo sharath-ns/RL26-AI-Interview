@@ -1,0 +1,2961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial AI Research Interview | Siemens Realize Live 2026</title>
+    <style>
+        :root {
+            --deep-blue: #000028;
+            --deep-blue-80: #333353;
+            --deep-blue-60: #66667E;
+            --deep-blue-40: #9999A9;
+            --deep-blue-20: #CCCCD4;
+            --white: #FFFFFF;
+            --light-petrol: #00C1B6;
+            --petrol: #009999;
+            --success-green: #00AA55;
+            --warning-orange: #FF8C00;
+            --error-red: #E63946;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--deep-blue);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-80) 100%);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--deep-blue-60);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .header-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--deep-blue-80);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .timer.warning {
+            background: var(--warning-orange);
+            color: var(--deep-blue);
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-step {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--deep-blue-60);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background: var(--light-petrol);
+            color: var(--deep-blue);
+            transform: scale(1.1);
+        }
+
+        .progress-step.completed {
+            background: var(--success-green);
+        }
+
+        .progress-line {
+            width: 24px;
+            height: 2px;
+            background: var(--deep-blue-60);
+        }
+
+        .progress-line.completed {
+            background: var(--light-petrol);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 32px;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Screen Container */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Welcome Screen */
+        .welcome-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        .welcome-title {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-petrol) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            font-size: 20px;
+            color: var(--deep-blue-20);
+            margin-bottom: 48px;
+        }
+
+        .participant-form {
+            background: var(--deep-blue-80);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 24px;
+            color: var(--light-petrol);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 14px;
+            color: var(--deep-blue-20);
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            background: var(--deep-blue);
+            border: 1px solid var(--deep-blue-60);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--white);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--light-petrol);
+        }
+
+        select option {
+            background: var(--deep-blue);
+            color: var(--white);
+        }
+
+        .ground-rules {
+            background: var(--deep-blue-80);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+        }
+
+        .ground-rules h3 {
+            color: var(--light-petrol);
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .ground-rules ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ground-rules li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--deep-blue-20);
+        }
+
+        .ground-rules li::before {
+            content: "✓";
+            color: var(--light-petrol);
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            border: none;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--light-petrol);
+            color: var(--deep-blue);
+        }
+
+        .btn-primary:hover {
+            background: var(--petrol);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--deep-blue-60);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--light-petrol);
+            color: var(--light-petrol);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        /* Section Styles */
+        .discovery-container, .cards-container, .matrix-container, .voting-container, .journey-container, .friction-container, .kpi-container, .wrapup-container, .summary-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: var(--deep-blue-20);
+        }
+
+        .question-card {
+            background: var(--deep-blue-80);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border-left: 4px solid var(--light-petrol);
+        }
+
+        .question-number {
+            font-size: 12px;
+            color: var(--light-petrol);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .question-prompt {
+            font-size: 14px;
+            color: var(--deep-blue-20);
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        /* Selectable Option Cards */
+        .option-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .option-card {
+            background: var(--deep-blue);
+            border: 2px solid var(--deep-blue-60);
+            border-radius: 8px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-card:hover {
+            border-color: var(--light-petrol);
+            transform: translateY(-2px);
+        }
+
+        .option-card.selected {
+            border-color: var(--light-petrol);
+            background: rgba(0, 193, 182, 0.15);
+        }
+
+        .option-card .check-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid var(--deep-blue-60);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .option-card.selected .check-icon {
+            background: var(--light-petrol);
+            border-color: var(--light-petrol);
+            color: var(--deep-blue);
+        }
+
+        .option-card.other-card {
+            border-style: dashed;
+        }
+
+        .other-input-container {
+            margin-top: 12px;
+            display: none;
+        }
+
+        .other-input-container.visible {
+            display: block;
+        }
+
+        /* Maturity Selection */
+        .maturity-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .maturity-card {
+            background: var(--deep-blue-80);
+            border: 2px solid var(--deep-blue-60);
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .maturity-card:hover {
+            border-color: var(--light-petrol);
+            transform: translateY(-4px);
+        }
+
+        .maturity-card.selected {
+            border-color: var(--light-petrol);
+            background: rgba(0, 193, 182, 0.1);
+        }
+
+        .maturity-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .maturity-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .maturity-desc {
+            font-size: 14px;
+            color: var(--deep-blue-20);
+        }
+
+        /* AI Capability Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .capability-card {
+            background: var(--deep-blue-80);
+            border: 2px solid var(--deep-blue-60);
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .capability-card:hover {
+            border-color: var(--light-petrol);
+            transform: translateY(-4px);
+        }
+
+        .capability-card.selected-feasible {
+            border-color: var(--success-green);
+            background: rgba(0, 170, 85, 0.15);
+        }
+
+        .capability-card.selected-impact {
+            border-color: var(--warning-orange);
+            background: rgba(255, 140, 0, 0.15);
+        }
+
+        .card-type {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .card-type.predict { background: #4A90D9; color: white; }
+        .card-type.detect { background: #E63946; color: white; }
+        .card-type.optimize { background: #2ECC71; color: white; }
+        .card-type.recommend { background: #9B59B6; color: white; }
+        .card-type.generate { background: #F39C12; color: white; }
+        .card-type.explain { background: #1ABC9C; color: white; }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .card-description {
+            font-size: 12px;
+            color: var(--deep-blue-20);
+            line-height: 1.4;
+        }
+
+        .selection-legend {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: var(--deep-blue-80);
+            border-radius: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .legend-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.feasible { background: var(--success-green); }
+        .legend-dot.impact { background: var(--warning-orange); }
+
+        .selection-counter {
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        .counter-value {
+            color: var(--light-petrol);
+            font-weight: bold;
+        }
+
+        /* 2x2 Matrix */
+        .matrix-section {
+            margin-bottom: 32px;
+        }
+
+        .selected-cards-tray {
+            background: var(--deep-blue-80);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tray-title {
+            font-size: 14px;
+            color: var(--light-petrol);
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .tray-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 40px;
+        }
+
+        .draggable-card {
+            background: var(--deep-blue);
+            border: 2px solid var(--light-petrol);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .draggable-card:hover {
+            background: var(--deep-blue-80);
+        }
+
+        .draggable-card .card-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .draggable-card .card-badge.feasible {
+            background: var(--success-green);
+            color: white;
+        }
+
+        .draggable-card .card-badge.impact {
+            background: var(--warning-orange);
+            color: white;
+        }
+
+        .matrix-wrapper {
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .matrix-ylabel {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--deep-blue-20);
+            padding: 16px 8px;
+            background: var(--deep-blue-80);
+            border-radius: 8px;
+        }
+
+        .matrix-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .matrix-header {
+            display: flex;
+            padding-left: 0;
+        }
+
+        .matrix-header-cell {
+            flex: 1;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--deep-blue-20);
+            padding: 8px;
+        }
+
+        .matrix-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .matrix-row-label {
+            width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--deep-blue-20);
+            background: var(--deep-blue-80);
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .matrix-quadrant {
+            flex: 1;
+            background: var(--deep-blue-80);
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 160px;
+            transition: all 0.2s ease;
+            position: relative;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .matrix-quadrant:hover {
+            border-color: var(--light-petrol);
+            background: rgba(0, 193, 182, 0.1);
+        }
+
+        .quadrant-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--light-petrol);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .quadrant-desc {
+            font-size: 11px;
+            color: var(--deep-blue-40);
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .quadrant-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .matrix-footer {
+            display: flex;
+            justify-content: space-around;
+            font-size: 12px;
+            color: var(--deep-blue-40);
+            padding: 8px 0;
+            font-style: italic;
+        }
+
+        /* Gap Analysis Cards */
+        .gap-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        /* Voting Zone */
+        .voting-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .voting-slot {
+            background: var(--deep-blue-80);
+            border: 2px solid var(--deep-blue-60);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .voting-slot.filled {
+            border-color: var(--light-petrol);
+        }
+
+        .slot-rank {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--light-petrol);
+            margin-bottom: 12px;
+        }
+
+        .slot-label {
+            font-size: 12px;
+            color: var(--deep-blue-40);
+            margin-bottom: 16px;
+        }
+
+        .vote-card-select {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        /* Deep Dive Journey */
+        .journey-use-case {
+            background: var(--deep-blue-80);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .journey-steps {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .journey-step {
+            background: var(--deep-blue-80);
+            border-radius: 12px;
+            padding: 16px;
+            min-width: 0;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--light-petrol);
+            color: var(--deep-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .step-title {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            min-height: 32px;
+        }
+
+        .step-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .step-option {
+            background: var(--deep-blue);
+            border: 1px solid var(--deep-blue-60);
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .step-option:hover {
+            border-color: var(--light-petrol);
+        }
+
+        .step-option.worked {
+            border-color: var(--success-green);
+            background: rgba(0, 170, 85, 0.15);
+        }
+
+        .step-option.broke {
+            border-color: var(--error-red);
+            background: rgba(230, 57, 70, 0.15);
+        }
+
+        /* Friction Grid */
+        .friction-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .friction-card {
+            background: var(--deep-blue-80);
+            border: 2px solid var(--deep-blue-60);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .friction-card:hover {
+            border-color: var(--deep-blue-40);
+        }
+
+        .friction-card.selected {
+            border-color: var(--error-red);
+            background: rgba(230, 57, 70, 0.15);
+        }
+
+        .friction-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .friction-desc {
+            font-size: 12px;
+            color: var(--deep-blue-20);
+            margin-bottom: 16px;
+        }
+
+        .pain-score {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pain-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--deep-blue);
+            border: 2px solid var(--deep-blue-60);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        .pain-dot:hover {
+            border-color: var(--error-red);
+        }
+
+        .pain-dot.active {
+            background: var(--error-red);
+            border-color: var(--error-red);
+            color: white;
+        }
+
+        /* KPI Section */
+        .kpi-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--deep-blue-80);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .kpi-card-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--light-petrol);
+            margin-bottom: 12px;
+        }
+
+        /* Aftermath Section */
+        .aftermath-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .aftermath-section {
+            background: var(--deep-blue-80);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border-left: 4px solid var(--light-petrol);
+        }
+
+        .aftermath-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: var(--light-petrol);
+        }
+
+        .aftermath-description {
+            font-size: 14px;
+            color: var(--deep-blue-20);
+            margin-bottom: 16px;
+        }
+
+        .summary-preview {
+            background: var(--deep-blue-60);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+
+        .summary-preview-item {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--deep-blue-40);
+        }
+
+        .summary-preview-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-preview-label {
+            font-weight: bold;
+            color: var(--light-petrol);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .summary-preview-value {
+            color: var(--white);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .question-categories {
+            background: var(--deep-blue-60);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .category-hint {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: var(--white);
+            font-size: 14px;
+        }
+
+        .hint-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .hint-list li {
+            padding: 8px 0 8px 24px;
+            position: relative;
+            color: var(--deep-blue-20);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .hint-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--light-petrol);
+            font-weight: bold;
+        }
+
+        .hint-list li strong {
+            color: var(--white);
+        }
+
+        .questions-input-area {
+            margin-top: 16px;
+        }
+
+        .followup-question-item {
+            background: var(--deep-blue-60);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .followup-question-input {
+            flex: 1;
+            background: var(--deep-blue);
+            border: 1px solid var(--deep-blue-40);
+            color: var(--white);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .followup-question-input::placeholder {
+            color: var(--deep-blue-40);
+        }
+
+        .followup-question-input:focus {
+            outline: none;
+            border-color: var(--light-petrol);
+        }
+
+        .remove-question-btn {
+            background: var(--error-red);
+            color: var(--white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: opacity 0.2s;
+        }
+
+        .remove-question-btn:hover {
+            opacity: 0.8;
+        }
+
+        .ranking-area {
+            margin-top: 16px;
+        }
+
+        .ranking-instructions {
+            background: var(--deep-blue-60);
+            color: var(--deep-blue-20);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .ranked-question-item {
+            background: var(--deep-blue-60);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: move;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .ranked-question-item:hover {
+            background: var(--deep-blue-40);
+            border-color: var(--light-petrol);
+        }
+
+        .ranked-question-item.dragging {
+            opacity: 0.5;
+        }
+
+        .rank-number {
+            background: var(--light-petrol);
+            color: var(--deep-blue);
+            font-weight: bold;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .rank-question-text {
+            flex: 1;
+            color: var(--white);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .drag-handle {
+            color: var(--deep-blue-40);
+            font-size: 20px;
+            cursor: grab;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        /* Wrap Up */
+        .advice-box {
+            background: var(--deep-blue-80);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .advice-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: var(--light-petrol);
+        }
+
+        /* Summary Screen */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            background: var(--deep-blue-80);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .summary-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .summary-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--light-petrol);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-content {
+            font-size: 14px;
+            color: var(--deep-blue-20);
+            line-height: 1.6;
+        }
+
+        .export-section {
+            text-align: center;
+            padding: 32px;
+            background: var(--deep-blue-80);
+            border-radius: 16px;
+        }
+
+        .export-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .export-desc {
+            font-size: 14px;
+            color: var(--deep-blue-20);
+            margin-bottom: 24px;
+        }
+
+        /* Facilitator Panel */
+        .facilitator-panel {
+            position: fixed;
+            top: 80px;
+            right: 0;
+            width: 320px;
+            height: calc(100vh - 80px);
+            background: var(--deep-blue-80);
+            border-left: 1px solid var(--deep-blue-60);
+            padding: 24px;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .facilitator-panel.open {
+            transform: translateX(0);
+        }
+
+        .facilitator-toggle {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--petrol);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 153, 153, 0.4);
+            z-index: 1000;
+            transition: all 0.2s ease;
+        }
+
+        .facilitator-toggle:hover {
+            transform: scale(1.1);
+            background: var(--light-petrol);
+        }
+
+        .facilitator-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: var(--light-petrol);
+        }
+
+        .facilitator-note {
+            background: var(--deep-blue);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .facilitator-note strong {
+            color: var(--light-petrol);
+        }
+
+        .facilitator-tip {
+            background: rgba(0, 193, 182, 0.1);
+            border-left: 3px solid var(--light-petrol);
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .journey-steps {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .maturity-cards {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .friction-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .journey-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .voting-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span style="font-weight: bold; font-size: 18px;">SIEMENS</span>
+            <span class="logo-text">Realize Live 2026 | AI Research</span>
+        </div>
+        <div class="header-info">
+            <div class="timer" id="timer">
+                <span>⏱</span>
+                <span id="timer-display">20:00</span>
+            </div>
+            <div class="progress-indicator" id="progress-indicator"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Screen 0: Welcome -->
+        <section class="screen active" id="screen-welcome">
+            <div class="welcome-container">
+                <h1 class="welcome-title">Industrial AI Research Interview</h1>
+                <p class="welcome-subtitle">How are you using AI to solve your organization's biggest challenges?</p>
+
+                <div class="participant-form">
+                    <h3 class="form-title">Participant Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="participant-name" placeholder="Enter participant name">
+                        </div>
+                        <div class="form-group">
+                            <label>Company</label>
+                            <input type="text" id="participant-company" placeholder="Enter company name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Role</label>
+                            <input type="text" id="participant-role" placeholder="e.g., Product Owner, ML Engineer">
+                        </div>
+                        <div class="form-group">
+                            <label>Industry Segment</label>
+                            <select id="participant-industry">
+                                <option value="">Select industry...</option>
+                                <option value="aerospace-defense">Aerospace & Defense</option>
+                                <option value="automotive">Automotive & Transportation</option>
+                                <option value="heavy-machinery">Heavy Machinery</option>
+                                <option value="electronics">Electronics & High-Tech</option>
+                                <option value="industrial">Industrial Manufacturing</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Xcelerator Products in Use</label>
+                            <input type="text" id="xcelerator-products" placeholder="e.g., Teamcenter, NX, Opcenter">
+                        </div>
+                        <div class="form-group">
+                            <label>Facilitator</label>
+                            <select id="facilitator-name">
+                                <option value="">Select facilitator...</option>
+                                <option value="sharath">Sharath</option>
+                                <option value="emily">Emily</option>
+                                <option value="both">Sharath & Emily</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ground-rules">
+                    <h3>Ground Rules</h3>
+                    <ul>
+                        <li>This conversation will take approximately 20 minutes</li>
+                        <li>Your insights are confidential and will help shape AI implementation strategies</li>
+                        <li>There are no right or wrong answers — we want your honest perspective</li>
+                    </ul>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="startInterview()">Start Interview →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 1: Discovery -->
+        <section class="screen" id="screen-discovery">
+            <div class="discovery-container">
+                <div class="section-header">
+                    <h2 class="section-title">Part 1: Discovery</h2>
+                    <p class="section-subtitle">Understanding your AI journey (8-10 minutes)</p>
+                </div>
+
+                <!-- Q1: Role Involvement -->
+                <div class="question-card">
+                    <div class="question-number">Question 1</div>
+                    <div class="question-text">How are you involved in AI initiatives?</div>
+                    <div class="option-cards" data-question="q1-role" data-multi="true"></div>
+                    <div class="other-input-container" id="q1-role-other-container">
+                        <input type="text" class="other-input" id="q1-role-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <!-- Q2: Value Chain -->
+                <div class="question-card">
+                    <div class="question-number">Question 2</div>
+                    <div class="question-text">Which parts of the value chain do you work with?</div>
+                    <div class="option-cards" data-question="q2-valuechain" data-multi="true"></div>
+                    <div class="other-input-container" id="q2-valuechain-other-container">
+                        <input type="text" class="other-input" id="q2-valuechain-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <!-- Q3: AI Maturity -->
+                <div class="question-card">
+                    <div class="question-number">Question 3</div>
+                    <div class="question-text">How would you describe your organization's AI journey stage?</div>
+                    <div class="maturity-cards">
+                        <div class="maturity-card" data-maturity="exploring" onclick="selectMaturity(this)">
+                            <div class="maturity-icon">🔍</div>
+                            <div class="maturity-title">Exploring</div>
+                            <div class="maturity-desc">Investigating possibilities, early POCs</div>
+                        </div>
+                        <div class="maturity-card" data-maturity="experimenting" onclick="selectMaturity(this)">
+                            <div class="maturity-icon">🧪</div>
+                            <div class="maturity-title">Experimenting</div>
+                            <div class="maturity-desc">Running pilots, building capabilities</div>
+                        </div>
+                        <div class="maturity-card" data-maturity="adopting" onclick="selectMaturity(this)">
+                            <div class="maturity-icon">🚀</div>
+                            <div class="maturity-title">Adopting</div>
+                            <div class="maturity-desc">Production deployments, scaling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4: Current AI Usage -->
+                <div class="question-card">
+                    <div class="question-number">Question 4</div>
+                    <div class="question-text">What are the most common ways you're using AI today?</div>
+                    <div class="option-cards" data-question="q4-currentai" data-multi="true"></div>
+                    <div class="other-input-container" id="q4-currentai-other-container">
+                        <input type="text" class="other-input" id="q4-currentai-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <!-- Q5: Business Problems -->
+                <div class="question-card">
+                    <div class="question-number">Question 5</div>
+                    <div class="question-text">What are your top business problems for AI? (Select up to 3)</div>
+                    <div class="option-cards" data-question="q5-problems" data-multi="true" data-max="3"></div>
+                    <div class="other-input-container" id="q5-problems-other-container">
+                        <input type="text" class="other-input" id="q5-problems-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <!-- Q6: Hurdles -->
+                <div class="question-card">
+                    <div class="question-number">Question 6</div>
+                    <div class="question-text">What were the initial hurdles in implementing AI?</div>
+                    <div class="option-cards" data-question="q6-hurdles" data-multi="true"></div>
+                    <div class="other-input-container" id="q6-hurdles-other-container">
+                        <input type="text" class="other-input" id="q6-hurdles-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-welcome')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToCoCreation()">Continue →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2a: Early Stage - Card Selection -->
+        <section class="screen" id="screen-cards-early">
+            <div class="cards-container">
+                <div class="section-header">
+                    <h2 class="section-title">AI Value Discovery Game</h2>
+                    <p class="section-subtitle">Step 1: Select 2 feasible capabilities + 2 high-impact capabilities</p>
+                </div>
+
+                <div class="selection-legend">
+                    <div class="legend-item">
+                        <div class="legend-dot feasible"></div>
+                        <span>Click once = Feasible (green)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot impact"></div>
+                        <span>Click again = High Impact (orange)</span>
+                    </div>
+                </div>
+
+                <div class="selection-counter">
+                    Feasible: <span class="counter-value" id="feasible-count">0</span>/2 |
+                    Impact: <span class="counter-value" id="impact-count">0</span>/2
+                </div>
+
+                <div class="cards-grid" id="capability-cards"></div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-discovery')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToMatrix()">Place on Matrix →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: 2x2 Matrix -->
+        <section class="screen" id="screen-matrix">
+            <div class="matrix-container">
+                <div class="section-header">
+                    <h2 class="section-title">Step 2: Impact vs Feasibility Matrix</h2>
+                    <p class="section-subtitle">Click a card, then click a quadrant to place it</p>
+                </div>
+
+                <div class="selected-cards-tray">
+                    <div class="tray-title">Your Selected Cards (click a card, then click a quadrant to place it)</div>
+                    <div class="tray-cards" id="cards-to-place"></div>
+                </div>
+
+                <div class="matrix-wrapper">
+                    <div class="matrix-ylabel">← Low Impact | High Impact →</div>
+                    <div class="matrix-main">
+                        <div class="matrix-header">
+                            <div class="matrix-header-cell">Low Feasibility</div>
+                            <div class="matrix-header-cell">High Feasibility</div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-quadrant" data-quadrant="strategic" onclick="placeInQuadrant('strategic')">
+                                <div class="quadrant-label">Strategic Bets</div>
+                                <div class="quadrant-desc">High impact, hard to do</div>
+                                <div class="quadrant-cards" id="quadrant-strategic-cards"></div>
+                            </div>
+                            <div class="matrix-quadrant" data-quadrant="donext" onclick="placeInQuadrant('donext')">
+                                <div class="quadrant-label">Do Next ★</div>
+                                <div class="quadrant-desc">High impact, easy to do</div>
+                                <div class="quadrant-cards" id="quadrant-donext-cards"></div>
+                            </div>
+                        </div>
+                        <div class="matrix-row">
+                            <div class="matrix-quadrant" data-quadrant="defer" onclick="placeInQuadrant('defer')">
+                                <div class="quadrant-label">Defer</div>
+                                <div class="quadrant-desc">Low impact, hard to do</div>
+                                <div class="quadrant-cards" id="quadrant-defer-cards"></div>
+                            </div>
+                            <div class="matrix-quadrant" data-quadrant="quickwins" onclick="placeInQuadrant('quickwins')">
+                                <div class="quadrant-label">Quick Wins</div>
+                                <div class="quadrant-desc">Low impact, easy to do</div>
+                                <div class="quadrant-cards" id="quadrant-quickwins-cards"></div>
+                            </div>
+                        </div>
+                        <div class="matrix-footer">
+                            <span>Harder to implement →</span>
+                            <span>← Easier to implement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" style="margin-top: 24px;">
+                    <div class="question-text">What causes the gap between high impact and high feasibility?</div>
+                    <div class="option-cards" data-question="gap-analysis" data-multi="true"></div>
+                    <div class="other-input-container" id="gap-analysis-other-container">
+                        <input type="text" class="other-input" id="gap-analysis-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-cards-early')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-barriers')">Discuss Barriers →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Barriers (Early Stage) -->
+        <section class="screen" id="screen-barriers">
+            <div class="discovery-container">
+                <div class="section-header">
+                    <h2 class="section-title">Step 3: Barriers to Success</h2>
+                    <p class="section-subtitle">What would you need to make your top choice succeed?</p>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text">What's stopping you from pursuing high-impact capabilities?</div>
+                    <div class="option-cards" data-question="barriers-main" data-multi="true"></div>
+                    <div class="other-input-container" id="barriers-main-other-container">
+                        <input type="text" class="other-input" id="barriers-main-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text">How do you currently try to overcome these barriers?</div>
+                    <div class="option-cards" data-question="barriers-mitigation" data-multi="true"></div>
+                    <div class="other-input-container" id="barriers-mitigation-other-container">
+                        <input type="text" class="other-input" id="barriers-mitigation-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-matrix')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-aftermath')">Aftermath →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2b: Advanced - Voting -->
+        <section class="screen" id="screen-voting-advanced">
+            <div class="voting-container">
+                <div class="section-header">
+                    <h2 class="section-title">Roadmap Prioritization</h2>
+                    <p class="section-subtitle">Select your top 3 AI investment priorities</p>
+                </div>
+
+                <div class="voting-grid">
+                    <div class="voting-slot" id="vote-slot-1">
+                        <div class="slot-rank">#1</div>
+                        <div class="slot-label">Highest Priority</div>
+                        <select class="vote-card-select" id="vote-1" onchange="updateVoteSlot(1)">
+                            <option value="">Select capability...</option>
+                        </select>
+                        <div class="option-cards" data-question="vote-1-reason" data-multi="true" style="margin-top: 12px;"></div>
+                    </div>
+                    <div class="voting-slot" id="vote-slot-2">
+                        <div class="slot-rank">#2</div>
+                        <div class="slot-label">Second Priority</div>
+                        <select class="vote-card-select" id="vote-2" onchange="updateVoteSlot(2)">
+                            <option value="">Select capability...</option>
+                        </select>
+                        <div class="option-cards" data-question="vote-2-reason" data-multi="true" style="margin-top: 12px;"></div>
+                    </div>
+                    <div class="voting-slot" id="vote-slot-3">
+                        <div class="slot-rank">#3</div>
+                        <div class="slot-label">Third Priority</div>
+                        <select class="vote-card-select" id="vote-3" onchange="updateVoteSlot(3)">
+                            <option value="">Select capability...</option>
+                        </select>
+                        <div class="option-cards" data-question="vote-3-reason" data-multi="true" style="margin-top: 12px;"></div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-discovery')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-deepdive')">Deep Dive →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 5: Deep Dive (Advanced) -->
+        <section class="screen" id="screen-deepdive">
+            <div class="journey-container">
+                <div class="section-header">
+                    <h2 class="section-title">Deep Dive: End-to-End Journey</h2>
+                    <p class="section-subtitle">Walk through one AI use case you've pushed toward production</p>
+                </div>
+
+                <div class="journey-use-case">
+                    <div class="question-text">Which use case are we exploring?</div>
+                    <select id="deepdive-usecase" style="width: 100%; margin-top: 12px;">
+                        <option value="">Select from your priorities or type below...</option>
+                    </select>
+                    <input type="text" id="deepdive-usecase-other" style="width: 100%; margin-top: 12px;" placeholder="Or describe another use case...">
+                </div>
+
+                <div class="journey-steps" id="journey-steps"></div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-voting-advanced')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-friction')">Friction Points →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 6: Friction Points -->
+        <section class="screen" id="screen-friction">
+            <div class="friction-container">
+                <div class="section-header">
+                    <h2 class="section-title">Friction Points Checklist</h2>
+                    <p class="section-subtitle">Select your top 3 pain points and rate severity (1-5)</p>
+                </div>
+
+                <div class="friction-grid" id="friction-grid"></div>
+
+                <div class="question-card">
+                    <div class="question-text">What mitigation strategies have you tried?</div>
+                    <div class="option-cards" data-question="friction-mitigation" data-multi="true"></div>
+                    <div class="other-input-container" id="friction-mitigation-other-container">
+                        <input type="text" class="other-input" id="friction-mitigation-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-deepdive')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-kpi')">KPI/ROI →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 7: KPI/ROI -->
+        <section class="screen" id="screen-kpi">
+            <div class="kpi-container">
+                <div class="section-header">
+                    <h2 class="section-title">KPI/ROI Mapping</h2>
+                    <p class="section-subtitle">How do you define and track AI success?</p>
+                </div>
+
+                <div class="kpi-cards">
+                    <div class="kpi-card">
+                        <div class="kpi-card-title">KPIs Selected</div>
+                        <div class="option-cards" data-question="kpi-metrics" data-multi="true"></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-title">Value Translation</div>
+                        <div class="option-cards" data-question="kpi-value" data-multi="false"></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-title">Time to Value</div>
+                        <div class="option-cards" data-question="kpi-time" data-multi="false"></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-card-title">Baseline → Target</div>
+                        <input type="text" id="kpi-baseline" placeholder="e.g., 5% scrap → 2% scrap" style="width: 100%;">
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-text">If you could change one thing to scale AI, what would it be?</div>
+                    <div class="option-cards" data-question="magic-wand" data-multi="false"></div>
+                    <div class="other-input-container" id="magic-wand-other-container">
+                        <input type="text" class="other-input" id="magic-wand-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goToScreen('screen-friction')">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-aftermath')">Aftermath →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 8: Aftermath (Summary + Analysis + Ranking) -->
+        <section class="screen" id="screen-aftermath">
+            <div class="aftermath-container">
+                <div class="section-header">
+                    <h2 class="section-title">Aftermath: Summary + Analysis</h2>
+                    <p class="section-subtitle" id="aftermath-subtitle">Let's review what we captured and identify follow-up questions (3-4 minutes)</p>
+                </div>
+
+                <!-- Part 1: Summary Walkthrough -->
+                <div class="aftermath-section">
+                    <div class="aftermath-title">📋 Summary Walkthrough (90-120 seconds)</div>
+                    <div class="aftermath-description">Review what we captured together:</div>
+
+                    <div class="summary-preview" id="aftermath-summary-preview">
+                        <!-- Dynamically populated based on interview data -->
+                    </div>
+                </div>
+
+                <!-- Part 2: Co-create Follow-up Questions -->
+                <div class="aftermath-section">
+                    <div class="aftermath-title">🔍 Analysis: Co-create Follow-up Questions (90-120 seconds)</div>
+                    <div class="question-text">Based on what we discussed, what questions should we explore next to help you move forward?</div>
+
+                    <div class="question-categories">
+                        <div class="category-hint">Consider questions about:</div>
+                        <ul class="hint-list">
+                            <li><strong>Current state gaps:</strong> data infrastructure, existing pilots, team structure</li>
+                            <li><strong>Root causes of friction:</strong> integration failures, governance blockers, skills gaps</li>
+                            <li><strong>Strategic context:</strong> budget cycles, decision timelines, executive sponsors</li>
+                        </ul>
+                    </div>
+
+                    <div class="questions-input-area">
+                        <div id="followup-questions-list"></div>
+                        <button class="btn btn-secondary" onclick="addFollowupQuestion()" style="margin-top: 12px;">+ Add Question</button>
+                    </div>
+                </div>
+
+                <!-- Part 3: Rank Top Questions -->
+                <div class="aftermath-section">
+                    <div class="aftermath-title">🎯 Arrangement: Prioritize Questions (60 seconds)</div>
+                    <div class="question-text" id="ranking-question">If we could answer <span id="ranking-count">10</span> of these on a follow-up call, which ones would move you forward fastest?</div>
+
+                    <div class="ranking-area" id="ranked-questions">
+                        <div class="ranking-instructions">Drag questions to reorder by priority (most important at top)</div>
+                        <div id="sortable-questions-list"></div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-wrapup')">Wrap Up →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 9: Wrap Up -->
+        <section class="screen" id="screen-wrapup">
+            <div class="wrapup-container">
+                <div class="section-header">
+                    <h2 class="section-title">Wrap Up</h2>
+                    <p class="section-subtitle">Final thoughts and advice (2 minutes)</p>
+                </div>
+
+                <div class="advice-box">
+                    <div class="advice-title">One Piece of Advice</div>
+                    <div class="question-text">What advice would you give to a team just starting an AI program?</div>
+                    <div class="option-cards" data-question="advice" data-multi="true" style="margin-top: 16px;"></div>
+                    <div class="other-input-container" id="advice-other-container">
+                        <input type="text" class="other-input" id="advice-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="advice-box">
+                    <div class="advice-title">Defining Success</div>
+                    <div class="question-text">In 6-12 months, what would make this AI initiative a success?</div>
+                    <div class="option-cards" data-question="success-definition" data-multi="true" style="margin-top: 16px;"></div>
+                    <div class="other-input-container" id="success-definition-other-container">
+                        <input type="text" class="other-input" id="success-definition-other" placeholder="Please specify...">
+                    </div>
+                </div>
+
+                <div class="advice-box">
+                    <div class="advice-title">Key Quotes</div>
+                    <div class="question-text">Capture memorable quotes about "what fails" or "what's missing"</div>
+                    <textarea id="quotes" placeholder="Type verbatim quotes here..." style="width: 100%; min-height: 80px; margin-top: 16px;"></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+                    <button class="btn btn-primary" onclick="goToScreen('screen-summary')">View Summary →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 10: Summary -->
+        <section class="screen" id="screen-summary">
+            <div class="summary-container">
+                <div class="section-header">
+                    <h2 class="section-title">Interview Summary</h2>
+                    <p class="section-subtitle">Review captured insights before export</p>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-title">👤 Participant</div>
+                        <div class="summary-content" id="summary-participant"></div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-title">📊 AI Maturity & Problems</div>
+                        <div class="summary-content" id="summary-maturity"></div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-title">✅ Feasible Capabilities</div>
+                        <div class="summary-content" id="summary-feasible"></div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-title">⭐ High-Impact Capabilities</div>
+                        <div class="summary-content" id="summary-impact"></div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-title">🚧 Top Friction Points</div>
+                        <div class="summary-content" id="summary-friction"></div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-title">📈 KPI/ROI Approach</div>
+                        <div class="summary-content" id="summary-kpi"></div>
+                    </div>
+                    <div class="summary-card full-width">
+                        <div class="summary-title">💬 Key Quotes & Advice</div>
+                        <div class="summary-content" id="summary-quotes"></div>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <div class="export-title">Export Interview Data</div>
+                    <div class="export-desc">Download all captured data as an Excel-compatible CSV file</div>
+                    <div class="btn-group" style="justify-content: center;">
+                        <button class="btn btn-primary" onclick="exportToExcel()">📥 Export to Excel</button>
+                        <button class="btn btn-secondary" onclick="startNewInterview()">🔄 New Interview</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Facilitator Panel -->
+    <aside class="facilitator-panel" id="facilitator-panel">
+        <div class="facilitator-title">📋 Facilitator Notes</div>
+        <div id="facilitator-content"></div>
+    </aside>
+
+    <button class="facilitator-toggle" onclick="toggleFacilitatorPanel()" title="Facilitator Notes">📋</button>
+
+    <script>
+        // =====================
+        // DATA & OPTIONS
+        // =====================
+
+        const interviewData = {
+            timestamp: '',
+            participant: {},
+            maturity: '',
+            selections: {},
+            selectedCards: { feasible: [], impact: [] },
+            matrixPlacement: {},
+            frictionPoints: {},
+            advancedVotes: [],
+            aftermath: {
+                followupQuestions: [],
+                rankedQuestions: []
+            }
+        };
+
+        // Options for each question
+        const questionOptions = {
+            'q1-role': [
+                { value: 'strategy', label: 'Strategy & Planning' },
+                { value: 'delivery', label: 'Project Delivery' },
+                { value: 'data-science', label: 'Data Science / ML' },
+                { value: 'operations', label: 'Operations / Plant' },
+                { value: 'it-ot', label: 'IT / OT Architecture' },
+                { value: 'engineering', label: 'Engineering' },
+                { value: 'governance', label: 'Governance / Compliance' },
+                { value: 'manufacturing', label: 'Manufacturing' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'q2-valuechain': [
+                { value: 'engineering', label: 'Engineering / R&D' },
+                { value: 'production', label: 'Production / Manufacturing' },
+                { value: 'quality', label: 'Quality' },
+                { value: 'maintenance', label: 'Maintenance' },
+                { value: 'supply-chain', label: 'Supply Chain' },
+                { value: 'service', label: 'Service / Aftermarket' },
+                { value: 'logistics', label: 'Logistics' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'q4-currentai': [
+                { value: 'predictive-maintenance', label: 'Predictive Maintenance' },
+                { value: 'quality-inspection', label: 'Quality Inspection' },
+                { value: 'process-optimization', label: 'Process Optimization' },
+                { value: 'engineering-productivity', label: 'Engineering Productivity' },
+                { value: 'production-planning', label: 'Production Planning' },
+                { value: 'energy-optimization', label: 'Energy Optimization' },
+                { value: 'anomaly-detection', label: 'Anomaly Detection' },
+                { value: 'demand-forecasting', label: 'Demand Forecasting' },
+                { value: 'genai-copilots', label: 'GenAI / Copilots' },
+                { value: 'not-using', label: 'Not Using AI Yet' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'q5-problems': [
+                { value: 'cost-reduction', label: 'Cost Reduction' },
+                { value: 'throughput', label: 'Throughput / Capacity' },
+                { value: 'quality', label: 'Quality / Scrap' },
+                { value: 'time-to-market', label: 'Time-to-Market' },
+                { value: 'labor', label: 'Labor / Skills' },
+                { value: 'downtime', label: 'Downtime' },
+                { value: 'sustainability', label: 'Sustainability' },
+                { value: 'compliance', label: 'Compliance / Risk' },
+                { value: 'supply-chain', label: 'Supply Chain' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'q6-hurdles': [
+                { value: 'data-quality', label: 'Data Quality' },
+                { value: 'data-access', label: 'Data Access / Silos' },
+                { value: 'integration', label: 'System Integration' },
+                { value: 'scalability', label: 'Scalability' },
+                { value: 'change-management', label: 'Change Management' },
+                { value: 'trust', label: 'Trust in AI' },
+                { value: 'skills', label: 'Skills / Talent' },
+                { value: 'budget', label: 'Budget / ROI' },
+                { value: 'governance', label: 'Governance' },
+                { value: 'tooling', label: 'Tooling / Platform' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'gap-analysis': [
+                { value: 'data-not-ready', label: 'Data not ready' },
+                { value: 'integration-complex', label: 'Integration too complex' },
+                { value: 'skills-gap', label: 'Skills gap' },
+                { value: 'budget-constraints', label: 'Budget constraints' },
+                { value: 'org-readiness', label: 'Org not ready' },
+                { value: 'risk-averse', label: 'Risk averse culture' },
+                { value: 'competing-priorities', label: 'Competing priorities' },
+                { value: 'unclear-roi', label: 'Unclear ROI' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'barriers-main': [
+                { value: 'data', label: 'Data readiness' },
+                { value: 'integration', label: 'Integration complexity' },
+                { value: 'skills', label: 'Skills / Talent' },
+                { value: 'budget', label: 'Budget' },
+                { value: 'executive-support', label: 'Executive support' },
+                { value: 'governance', label: 'Governance / Compliance' },
+                { value: 'trust', label: 'User trust' },
+                { value: 'tooling', label: 'Tooling / Platforms' },
+                { value: 'change-management', label: 'Change management' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'barriers-mitigation': [
+                { value: 'training', label: 'Training programs' },
+                { value: 'hiring', label: 'Hiring specialists' },
+                { value: 'partners', label: 'External partners' },
+                { value: 'phased-approach', label: 'Phased rollout' },
+                { value: 'pilot-projects', label: 'Pilot projects' },
+                { value: 'executive-sponsorship', label: 'Executive sponsorship' },
+                { value: 'governance-framework', label: 'Governance framework' },
+                { value: 'data-platform', label: 'Data platform investment' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'vote-1-reason': [
+                { value: 'quick-roi', label: 'Quick ROI' },
+                { value: 'strategic', label: 'Strategic priority' },
+                { value: 'data-ready', label: 'Data already available' },
+                { value: 'low-risk', label: 'Low risk' },
+                { value: 'executive-mandate', label: 'Executive mandate' },
+                { value: 'competitive-pressure', label: 'Competitive pressure' }
+            ],
+            'vote-2-reason': [
+                { value: 'quick-roi', label: 'Quick ROI' },
+                { value: 'strategic', label: 'Strategic priority' },
+                { value: 'data-ready', label: 'Data already available' },
+                { value: 'low-risk', label: 'Low risk' },
+                { value: 'executive-mandate', label: 'Executive mandate' },
+                { value: 'competitive-pressure', label: 'Competitive pressure' }
+            ],
+            'vote-3-reason': [
+                { value: 'quick-roi', label: 'Quick ROI' },
+                { value: 'strategic', label: 'Strategic priority' },
+                { value: 'data-ready', label: 'Data already available' },
+                { value: 'low-risk', label: 'Low risk' },
+                { value: 'executive-mandate', label: 'Executive mandate' },
+                { value: 'competitive-pressure', label: 'Competitive pressure' }
+            ],
+            'friction-mitigation': [
+                { value: 'process-change', label: 'Process changes' },
+                { value: 'tool-investment', label: 'Tool investment' },
+                { value: 'training', label: 'Training' },
+                { value: 'hiring', label: 'Hiring' },
+                { value: 'vendor-support', label: 'Vendor support' },
+                { value: 'governance', label: 'Governance framework' },
+                { value: 'executive-escalation', label: 'Executive escalation' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'kpi-metrics': [
+                { value: 'downtime', label: 'Downtime reduction' },
+                { value: 'scrap', label: 'Scrap / defect rate' },
+                { value: 'throughput', label: 'Throughput' },
+                { value: 'cycle-time', label: 'Cycle time' },
+                { value: 'energy', label: 'Energy consumption' },
+                { value: 'labor-hours', label: 'Labor hours saved' },
+                { value: 'mttr', label: 'MTTR / MTBF' },
+                { value: 'fpy', label: 'First pass yield' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'kpi-value': [
+                { value: 'cost-avoidance', label: 'Cost avoidance' },
+                { value: 'margin-improvement', label: 'Margin improvement' },
+                { value: 'throughput-increase', label: 'Throughput increase' },
+                { value: 'quality-improvement', label: 'Quality improvement' },
+                { value: 'risk-reduction', label: 'Risk reduction' },
+                { value: 'productivity', label: 'Productivity gains' }
+            ],
+            'kpi-time': [
+                { value: '3-months', label: '< 3 months' },
+                { value: '6-months', label: '3-6 months' },
+                { value: '12-months', label: '6-12 months' },
+                { value: '18-months', label: '12-18 months' },
+                { value: 'longer', label: '> 18 months' }
+            ],
+            'magic-wand': [
+                { value: 'better-data', label: 'Better data quality' },
+                { value: 'easier-integration', label: 'Easier integration' },
+                { value: 'more-talent', label: 'More AI talent' },
+                { value: 'clearer-roi', label: 'Clearer ROI methodology' },
+                { value: 'better-tooling', label: 'Better tooling' },
+                { value: 'executive-support', label: 'Executive support' },
+                { value: 'vendor-support', label: 'Better vendor support' },
+                { value: 'governance-clarity', label: 'Governance clarity' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'advice': [
+                { value: 'start-small', label: 'Start small' },
+                { value: 'focus-data', label: 'Focus on data first' },
+                { value: 'executive-buy-in', label: 'Get executive buy-in' },
+                { value: 'measure-roi', label: 'Measure ROI early' },
+                { value: 'change-management', label: 'Invest in change management' },
+                { value: 'right-use-case', label: 'Pick the right use case' },
+                { value: 'build-team', label: 'Build the right team' },
+                { value: 'iterate', label: 'Iterate quickly' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ],
+            'success-definition': [
+                { value: 'production-deployment', label: 'Production deployment' },
+                { value: 'measurable-roi', label: 'Measurable ROI' },
+                { value: 'user-adoption', label: 'User adoption' },
+                { value: 'scaled-deployment', label: 'Scaled to multiple sites' },
+                { value: 'cost-savings', label: 'Documented cost savings' },
+                { value: 'quality-improvement', label: 'Quality improvement' },
+                { value: 'process-change', label: 'Process transformation' },
+                { value: 'other', label: 'Other...', isOther: true }
+            ]
+        };
+
+        const capabilityCards = [
+            { id: 1, title: "Predictive Maintenance / RUL", type: "Predict", description: "Predict failures & remaining life" },
+            { id: 2, title: "Real-time Anomaly Detection", type: "Detect", description: "Detect abnormal behavior early" },
+            { id: 3, title: "Visual Quality Inspection", type: "Detect", description: "Automated inspection for defects" },
+            { id: 4, title: "Predictive Quality / Scrap Risk", type: "Predict", description: "Predict defect likelihood early" },
+            { id: 5, title: "Process / Recipe Optimization", type: "Optimize", description: "Optimize yield/energy/cycle time" },
+            { id: 6, title: "Production Scheduling", type: "Optimize", description: "Optimize sequencing & capacity" },
+            { id: 7, title: "Asset Performance Optimization", type: "Optimize", description: "Optimize fleet efficiency" },
+            { id: 8, title: "Spare Parts & MRO Inventory", type: "Predict", description: "Optimize spare parts stocking" },
+            { id: 9, title: "Supplier Quality Risk", type: "Predict", description: "Predict incoming quality issues" },
+            { id: 10, title: "Engineering Change Impact", type: "Explain", description: "Identify downstream impacts" },
+            { id: 11, title: "Compliance & Certification", type: "Generate", description: "Speed up audit evidence gathering" },
+            { id: 12, title: "Technician/Operator Assist", type: "Recommend", description: "Guided troubleshooting & SOPs" }
+        ];
+
+        const frictionCategories = [
+            { id: "data", title: "Data", description: "Quality, access, labeling" },
+            { id: "tooling", title: "Tooling & Platforms", description: "ML tools, pipelines" },
+            { id: "mlops", title: "Deployment/MLOps", description: "Model serving, monitoring" },
+            { id: "integration", title: "Integration", description: "IT/OT, PLM/MES/ERP" },
+            { id: "governance", title: "Governance", description: "Policies, compliance" },
+            { id: "security", title: "Security", description: "Data protection" },
+            { id: "adoption", title: "Change Management", description: "User adoption, trust" },
+            { id: "skills", title: "Skills & Org", description: "Talent, team structure" },
+            { id: "vendor", title: "Vendor Ecosystem", description: "Partner support, gaps" }
+        ];
+
+        const journeySteps = [
+            { id: 1, title: "Problem & Context", workedOptions: ["clear-problem", "exec-support", "good-scope"], brokeOptions: ["unclear-scope", "no-sponsor", "wrong-problem"] },
+            { id: 2, title: "Data Sources", workedOptions: ["data-available", "good-quality", "easy-access"], brokeOptions: ["data-silos", "poor-quality", "no-labels"] },
+            { id: 3, title: "Model/Approach", workedOptions: ["right-algorithm", "good-accuracy", "fast-iteration"], brokeOptions: ["wrong-approach", "overfitting", "slow-training"] },
+            { id: 4, title: "Deployment/MLOps", workedOptions: ["smooth-deploy", "good-monitoring", "easy-updates"], brokeOptions: ["deploy-issues", "no-monitoring", "version-chaos"] },
+            { id: 5, title: "Integration", workedOptions: ["api-ready", "workflow-fit", "it-support"], brokeOptions: ["api-issues", "workflow-mismatch", "it-blockers"] },
+            { id: 6, title: "Adoption & Trust", workedOptions: ["user-buy-in", "training-done", "trust-built"], brokeOptions: ["user-resistance", "no-training", "trust-issues"] },
+            { id: 7, title: "Operations", workedOptions: ["stable-ops", "good-metrics", "easy-maintain"], brokeOptions: ["model-drift", "no-metrics", "hard-maintain"] }
+        ];
+
+        let selectedCardForMatrix = null;
+        let isAdvancedPath = false;
+
+        // =====================
+        // INITIALIZATION
+        // =====================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllOptionCards();
+            renderCapabilityCards();
+            renderVotingOptions();
+            renderFrictionPoints();
+            renderJourneySteps();
+            updateProgress('screen-welcome');
+            updateFacilitatorNotes('screen-welcome');
+        });
+
+        function renderAllOptionCards() {
+            document.querySelectorAll('.option-cards[data-question]').forEach(container => {
+                const questionId = container.dataset.question;
+                const isMulti = container.dataset.multi === 'true';
+                const maxSelect = container.dataset.max ? parseInt(container.dataset.max) : null;
+                const options = questionOptions[questionId];
+
+                if (!options) return;
+
+                container.innerHTML = options.map(opt => `
+                    <div class="option-card ${opt.isOther ? 'other-card' : ''}"
+                         data-value="${opt.value}"
+                         data-question="${questionId}"
+                         data-multi="${isMulti}"
+                         data-max="${maxSelect || ''}"
+                         onclick="${opt.isOther ? `toggleOther(this, '${questionId}')` : `toggleOption(this)`}">
+                        <span class="check-icon">✓</span>
+                        <span>${opt.label}</span>
+                    </div>
+                `).join('');
+
+                // Initialize selections storage
+                if (!interviewData.selections[questionId]) {
+                    interviewData.selections[questionId] = [];
+                }
+            });
+        }
+
+        function renderCapabilityCards() {
+            const container = document.getElementById('capability-cards');
+            if (!container) return;
+
+            container.innerHTML = capabilityCards.map(card => `
+                <div class="capability-card" data-card-id="${card.id}" onclick="toggleCapabilityCard(this)">
+                    <span class="card-type ${card.type.toLowerCase()}">${card.type}</span>
+                    <div class="card-title">${card.title}</div>
+                    <div class="card-description">${card.description}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderVotingOptions() {
+            ['vote-1', 'vote-2', 'vote-3'].forEach(id => {
+                const select = document.getElementById(id);
+                if (!select) return;
+                select.innerHTML = '<option value="">Select capability...</option>' +
+                    capabilityCards.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+            });
+
+            const deepdiveSelect = document.getElementById('deepdive-usecase');
+            if (deepdiveSelect) {
+                deepdiveSelect.innerHTML = '<option value="">Select from your priorities...</option>' +
+                    capabilityCards.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+            }
+        }
+
+        function renderFrictionPoints() {
+            const container = document.getElementById('friction-grid');
+            if (!container) return;
+
+            container.innerHTML = frictionCategories.map(cat => `
+                <div class="friction-card" data-friction-id="${cat.id}" onclick="toggleFriction(this)">
+                    <div class="friction-title">${cat.title}</div>
+                    <div class="friction-desc">${cat.description}</div>
+                    <div class="pain-score">
+                        ${[1,2,3,4,5].map(n => `
+                            <div class="pain-dot" data-score="${n}" onclick="event.stopPropagation(); setPainScore('${cat.id}', ${n}, this)">${n}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderJourneySteps() {
+            const container = document.getElementById('journey-steps');
+            if (!container) return;
+
+            container.innerHTML = journeySteps.map(step => `
+                <div class="journey-step">
+                    <div class="step-number">${step.id}</div>
+                    <div class="step-title">${step.title}</div>
+                    <div class="step-options">
+                        ${step.workedOptions.map(opt => `
+                            <div class="step-option" data-step="${step.id}" data-type="worked" data-value="${opt}" onclick="toggleStepOption(this)">
+                                ✓ ${opt.replace(/-/g, ' ')}
+                            </div>
+                        `).join('')}
+                        ${step.brokeOptions.map(opt => `
+                            <div class="step-option" data-step="${step.id}" data-type="broke" data-value="${opt}" onclick="toggleStepOption(this)">
+                                ✗ ${opt.replace(/-/g, ' ')}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================
+        // OPTION CARD SELECTION
+        // =====================
+
+        function toggleOption(element) {
+            const questionId = element.dataset.question;
+            const value = element.dataset.value;
+            const isMulti = element.dataset.multi === 'true';
+            const maxSelect = element.dataset.max ? parseInt(element.dataset.max) : null;
+
+            if (!interviewData.selections[questionId]) {
+                interviewData.selections[questionId] = [];
+            }
+
+            const selections = interviewData.selections[questionId];
+            const index = selections.indexOf(value);
+
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                if (index > -1) selections.splice(index, 1);
+            } else {
+                if (!isMulti) {
+                    // Single select - clear others
+                    document.querySelectorAll(`.option-card[data-question="${questionId}"]`).forEach(c => c.classList.remove('selected'));
+                    interviewData.selections[questionId] = [];
+                } else if (maxSelect && selections.length >= maxSelect) {
+                    element.style.animation = 'shake 0.3s ease';
+                    setTimeout(() => element.style.animation = '', 300);
+                    return;
+                }
+                element.classList.add('selected');
+                interviewData.selections[questionId].push(value);
+            }
+        }
+
+        function toggleOther(element, questionId) {
+            const container = document.getElementById(`${questionId}-other-container`);
+            if (!container) return;
+
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                container.classList.remove('visible');
+                const selections = interviewData.selections[questionId] || [];
+                const index = selections.indexOf('other');
+                if (index > -1) selections.splice(index, 1);
+            } else {
+                element.classList.add('selected');
+                container.classList.add('visible');
+                if (!interviewData.selections[questionId]) interviewData.selections[questionId] = [];
+                interviewData.selections[questionId].push('other');
+                container.querySelector('input')?.focus();
+            }
+        }
+
+        // =====================
+        // CAPABILITY CARDS
+        // =====================
+
+        function toggleCapabilityCard(element) {
+            const cardId = parseInt(element.dataset.cardId);
+            const feasible = interviewData.selectedCards.feasible;
+            const impact = interviewData.selectedCards.impact;
+
+            const isFeasible = feasible.includes(cardId);
+            const isImpact = impact.includes(cardId);
+
+            if (!isFeasible && !isImpact) {
+                if (feasible.length < 2) {
+                    feasible.push(cardId);
+                    element.classList.add('selected-feasible');
+                } else if (impact.length < 2) {
+                    impact.push(cardId);
+                    element.classList.add('selected-impact');
+                }
+            } else if (isFeasible) {
+                feasible.splice(feasible.indexOf(cardId), 1);
+                element.classList.remove('selected-feasible');
+                if (impact.length < 2) {
+                    impact.push(cardId);
+                    element.classList.add('selected-impact');
+                }
+            } else if (isImpact) {
+                impact.splice(impact.indexOf(cardId), 1);
+                element.classList.remove('selected-impact');
+            }
+
+            document.getElementById('feasible-count').textContent = feasible.length;
+            document.getElementById('impact-count').textContent = impact.length;
+        }
+
+        // =====================
+        // MATRIX PLACEMENT
+        // =====================
+
+        function goToMatrix() {
+            const allCards = [...new Set([...interviewData.selectedCards.feasible, ...interviewData.selectedCards.impact])];
+            const tray = document.getElementById('cards-to-place');
+
+            tray.innerHTML = allCards.map(cardId => {
+                const card = capabilityCards.find(c => c.id === cardId);
+                const isFeasible = interviewData.selectedCards.feasible.includes(cardId);
+                const isImpact = interviewData.selectedCards.impact.includes(cardId);
+                let badges = '';
+                if (isFeasible) badges += '<span class="card-badge feasible">F</span>';
+                if (isImpact) badges += '<span class="card-badge impact">I</span>';
+
+                return `<div class="draggable-card" data-card-id="${cardId}" onclick="selectCardForMatrix(this)">
+                    ${badges}
+                    <span>${card.title}</span>
+                </div>`;
+            }).join('');
+
+            goToScreen('screen-matrix');
+        }
+
+        function selectCardForMatrix(element) {
+            document.querySelectorAll('.draggable-card').forEach(c => c.style.outline = '');
+            element.style.outline = '3px solid var(--light-petrol)';
+            selectedCardForMatrix = parseInt(element.dataset.cardId);
+        }
+
+        function placeInQuadrant(quadrant) {
+            if (!selectedCardForMatrix) return;
+
+            const card = capabilityCards.find(c => c.id === selectedCardForMatrix);
+            const quadrantCards = document.getElementById(`quadrant-${quadrant}-cards`);
+
+            // Remove from tray
+            const trayCard = document.querySelector(`.draggable-card[data-card-id="${selectedCardForMatrix}"]`);
+            if (trayCard) trayCard.remove();
+
+            // Add to quadrant
+            const cardEl = document.createElement('div');
+            cardEl.className = 'draggable-card';
+            cardEl.dataset.cardId = selectedCardForMatrix;
+            cardEl.innerHTML = `<span>${card.title}</span>`;
+            cardEl.onclick = () => returnCardToTray(selectedCardForMatrix, quadrant);
+            quadrantCards.appendChild(cardEl);
+
+            // Store placement
+            interviewData.matrixPlacement[selectedCardForMatrix] = quadrant;
+            selectedCardForMatrix = null;
+        }
+
+        function returnCardToTray(cardId, fromQuadrant) {
+            const card = capabilityCards.find(c => c.id === cardId);
+            const tray = document.getElementById('cards-to-place');
+
+            // Remove from quadrant
+            const quadrantCard = document.querySelector(`#quadrant-${fromQuadrant}-cards .draggable-card[data-card-id="${cardId}"]`);
+            if (quadrantCard) quadrantCard.remove();
+
+            // Add back to tray
+            const isFeasible = interviewData.selectedCards.feasible.includes(cardId);
+            const isImpact = interviewData.selectedCards.impact.includes(cardId);
+            let badges = '';
+            if (isFeasible) badges += '<span class="card-badge feasible">F</span>';
+            if (isImpact) badges += '<span class="card-badge impact">I</span>';
+
+            const cardEl = document.createElement('div');
+            cardEl.className = 'draggable-card';
+            cardEl.dataset.cardId = cardId;
+            cardEl.innerHTML = `${badges}<span>${card.title}</span>`;
+            cardEl.onclick = () => selectCardForMatrix(cardEl);
+            tray.appendChild(cardEl);
+
+            delete interviewData.matrixPlacement[cardId];
+        }
+
+        // =====================
+        // JOURNEY STEPS
+        // =====================
+
+        function toggleStepOption(element) {
+            const type = element.dataset.type;
+            element.classList.toggle(type);
+        }
+
+        // =====================
+        // FRICTION POINTS
+        // =====================
+
+        function toggleFriction(element) {
+            const frictionId = element.dataset.frictionId;
+            const selectedCount = document.querySelectorAll('.friction-card.selected').length;
+
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                delete interviewData.frictionPoints[frictionId];
+            } else if (selectedCount < 3) {
+                element.classList.add('selected');
+                interviewData.frictionPoints[frictionId] = { selected: true, score: 0 };
+            }
+        }
+
+        function setPainScore(frictionId, score, element) {
+            const card = element.closest('.friction-card');
+            card.querySelectorAll('.pain-dot').forEach(dot => {
+                dot.classList.toggle('active', parseInt(dot.dataset.score) <= score);
+            });
+
+            if (!interviewData.frictionPoints[frictionId]) {
+                interviewData.frictionPoints[frictionId] = { selected: true, score: 0 };
+                card.classList.add('selected');
+            }
+            interviewData.frictionPoints[frictionId].score = score;
+        }
+
+        // =====================
+        // VOTING
+        // =====================
+
+        function updateVoteSlot(num) {
+            const slot = document.getElementById(`vote-slot-${num}`);
+            const select = document.getElementById(`vote-${num}`);
+            slot.classList.toggle('filled', select.value !== '');
+        }
+
+        // =====================
+        // NAVIGATION
+        // =====================
+
+        function goToScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            updateProgress(screenId);
+            updateFacilitatorNotes(screenId);
+            window.scrollTo(0, 0);
+
+            if (screenId === 'screen-aftermath') initializeAftermath();
+            if (screenId === 'screen-summary') generateSummary();
+        }
+
+        function updateProgress(screenId) {
+            const steps = ['Welcome', 'Discovery', 'Cards', 'Activity', 'Friction', 'KPI', 'Aftermath', 'Wrap'];
+            const screenToStep = {
+                'screen-welcome': 0, 'screen-discovery': 1, 'screen-cards-early': 2,
+                'screen-voting-advanced': 2, 'screen-matrix': 3, 'screen-barriers': 3,
+                'screen-deepdive': 3, 'screen-friction': 4, 'screen-kpi': 5,
+                'screen-aftermath': 6, 'screen-wrapup': 7, 'screen-summary': 7
+            };
+            const current = screenToStep[screenId] || 0;
+
+            document.getElementById('progress-indicator').innerHTML = steps.map((step, i) => {
+                const cls = i < current ? 'completed' : i === current ? 'active' : '';
+                return `<div class="progress-step ${cls}">${i + 1}</div>${i < steps.length - 1 ? `<div class="progress-line ${i < current ? 'completed' : ''}"></div>` : ''}`;
+            }).join('');
+        }
+
+        function goBack() {
+            const currentScreen = document.querySelector('.screen.active').id;
+            if (currentScreen === 'screen-aftermath') {
+                goToScreen(isAdvancedPath ? 'screen-kpi' : 'screen-barriers');
+            } else if (currentScreen === 'screen-wrapup') {
+                goToScreen('screen-aftermath');
+            } else {
+                goToScreen(isAdvancedPath ? 'screen-kpi' : 'screen-barriers');
+            }
+        }
+
+        // =====================
+        // INTERVIEW FLOW
+        // =====================
+
+        let timerInterval;
+        let timeRemaining = 20 * 60;
+
+        function startInterview() {
+            interviewData.participant = {
+                name: document.getElementById('participant-name').value,
+                company: document.getElementById('participant-company').value,
+                role: document.getElementById('participant-role').value,
+                industry: document.getElementById('participant-industry').value,
+                xceleratorProducts: document.getElementById('xcelerator-products').value,
+                facilitator: document.getElementById('facilitator-name').value
+            };
+            interviewData.timestamp = new Date().toISOString();
+
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const m = Math.floor(timeRemaining / 60);
+                const s = timeRemaining % 60;
+                document.getElementById('timer-display').textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                if (timeRemaining <= 300) document.getElementById('timer').classList.add('warning');
+                if (timeRemaining <= 0) clearInterval(timerInterval);
+            }, 1000);
+
+            goToScreen('screen-discovery');
+        }
+
+        function selectMaturity(element) {
+            document.querySelectorAll('.maturity-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            interviewData.maturity = element.dataset.maturity;
+            isAdvancedPath = interviewData.maturity === 'adopting';
+        }
+
+        function goToCoCreation() {
+            goToScreen(isAdvancedPath ? 'screen-voting-advanced' : 'screen-cards-early');
+        }
+
+        // =====================
+        // FACILITATOR PANEL
+        // =====================
+
+        function toggleFacilitatorPanel() {
+            document.getElementById('facilitator-panel').classList.toggle('open');
+        }
+
+        function updateFacilitatorNotes(screenId) {
+            const notes = {
+                'screen-welcome': '<div class="facilitator-note"><strong>Introduction:</strong> "Thank you for taking the time to speak with us. We\'re researching how organizations leverage AI."</div><div class="facilitator-tip">Confirm 20-minute time commitment.</div>',
+                'screen-discovery': '<div class="facilitator-note"><strong>Goal:</strong> Establish background, AI maturity, and key initiatives.</div><div class="facilitator-tip">This section: 8-10 minutes.</div>',
+                'screen-cards-early': '<div class="facilitator-note"><strong>Early-Stage:</strong> "Which capabilities feel most accessible?"</div><div class="facilitator-tip">Probe: "Why do those resonate?"</div>',
+                'screen-matrix': '<div class="facilitator-note"><strong>2x2 Matrix:</strong> Click a card in the tray, then click a quadrant to place it.</div><div class="facilitator-tip">Ask: "What makes this high impact? What makes this hard?"</div>',
+                'screen-barriers': '<div class="facilitator-note"><strong>Barriers:</strong> "What would you need to succeed in 6-12 months?"</div>',
+                'screen-voting-advanced': '<div class="facilitator-note"><strong>Advanced:</strong> "You have 3 tokens. Which capabilities would you invest in?"</div>',
+                'screen-deepdive': '<div class="facilitator-note"><strong>Deep Dive:</strong> Walk through one use case end-to-end.</div><div class="facilitator-tip">Ask: "Where did things work? Where did they break?"</div>',
+                'screen-friction': '<div class="facilitator-note"><strong>Friction:</strong> Top 3 pain points + severity 1-5.</div>',
+                'screen-kpi': '<div class="facilitator-note"><strong>KPI/ROI:</strong> "How did you define and track success?"</div>',
+                'screen-aftermath': '<div class="facilitator-note"><strong>Aftermath:</strong> (1) Walk through captured insights (90-120s), (2) Co-create 3-15 follow-up questions (90-120s), (3) Rank top questions together (60s).</div><div class="facilitator-tip">Early-Stage: 3-5 questions, rank top 3. Advanced: 10-15 questions, rank top 10.</div>',
+                'screen-wrapup': '<div class="facilitator-note"><strong>Wrap-up:</strong> Advice, success definition, final thoughts.</div><div class="facilitator-tip">Incentive: $50 Amazon voucher or Lego prize.</div>',
+                'screen-summary': '<div class="facilitator-note"><strong>Export:</strong> Review and export to Excel.</div>'
+            };
+            document.getElementById('facilitator-content').innerHTML = notes[screenId] || '';
+        }
+
+        // =====================
+        // AFTERMATH SECTION
+        // =====================
+
+        let followupQuestions = [];
+        let rankedQuestions = [];
+
+        function initializeAftermath() {
+            // Update subtitle based on path
+            const targetCount = isAdvancedPath ? '10-15' : '3-5';
+            const rankCount = isAdvancedPath ? 10 : 3;
+            document.getElementById('aftermath-subtitle').textContent =
+                `Let's review what we captured and identify follow-up questions (${isAdvancedPath ? '4' : '3'} minutes)`;
+            document.getElementById('ranking-count').textContent = rankCount;
+
+            // Generate summary preview
+            generateAftermathSummary();
+
+            // Initialize follow-up questions
+            followupQuestions = [];
+            document.getElementById('followup-questions-list').innerHTML = '';
+
+            // Add initial empty questions
+            const initialCount = isAdvancedPath ? 3 : 2;
+            for (let i = 0; i < initialCount; i++) {
+                addFollowupQuestion();
+            }
+
+            // Initialize ranking area
+            updateRankingArea();
+        }
+
+        function generateAftermathSummary() {
+            const summaryHtml = [];
+
+            // Feasible + Impact capabilities
+            if (!isAdvancedPath) {
+                const feasibleNames = interviewData.selectedCards.feasible
+                    .map(id => capabilityCards.find(c => c.id === id)?.title)
+                    .filter(Boolean);
+                const impactNames = interviewData.selectedCards.impact
+                    .map(id => capabilityCards.find(c => c.id === id)?.title)
+                    .filter(Boolean);
+
+                summaryHtml.push(`
+                    <div class="summary-preview-item">
+                        <div class="summary-preview-label">Most Feasible Capabilities</div>
+                        <div class="summary-preview-value">${feasibleNames.join(', ') || 'None selected'}</div>
+                    </div>
+                    <div class="summary-preview-item">
+                        <div class="summary-preview-label">Highest Impact Capabilities</div>
+                        <div class="summary-preview-value">${impactNames.join(', ') || 'None selected'}</div>
+                    </div>
+                `);
+            } else {
+                // Top priorities for advanced
+                const topPriorities = interviewData.advancedVotes
+                    .map((id, idx) => `#${idx + 1}: ${capabilityCards.find(c => c.id === id)?.title}`)
+                    .filter(Boolean);
+
+                summaryHtml.push(`
+                    <div class="summary-preview-item">
+                        <div class="summary-preview-label">Top Investment Priorities</div>
+                        <div class="summary-preview-value">${topPriorities.join('<br>') || 'None selected'}</div>
+                    </div>
+                `);
+            }
+
+            // Top friction points
+            const frictionSummary = Object.entries(interviewData.frictionPoints)
+                .filter(([id, d]) => d.selected)
+                .map(([id, d]) => {
+                    const cat = frictionCategories.find(c => c.id === id);
+                    return `${cat?.title}: ${d.score}/5`;
+                })
+                .slice(0, 3);
+
+            summaryHtml.push(`
+                <div class="summary-preview-item">
+                    <div class="summary-preview-label">Top Friction Points</div>
+                    <div class="summary-preview-value">${frictionSummary.join('<br>') || 'None identified'}</div>
+                </div>
+            `);
+
+            // KPI/ROI approach (advanced only)
+            if (isAdvancedPath) {
+                const kpiMetrics = interviewData.selections['kpi-metrics'] || [];
+                const baseline = document.getElementById('kpi-baseline')?.value || 'N/A';
+                const target = document.getElementById('kpi-target')?.value || 'N/A';
+
+                summaryHtml.push(`
+                    <div class="summary-preview-item">
+                        <div class="summary-preview-label">KPI/ROI Approach</div>
+                        <div class="summary-preview-value">
+                            <strong>Metrics:</strong> ${kpiMetrics.join(', ') || 'None'}<br>
+                            <strong>Baseline → Target:</strong> ${baseline} → ${target}
+                        </div>
+                    </div>
+                `);
+            }
+
+            document.getElementById('aftermath-summary-preview').innerHTML = summaryHtml.join('');
+        }
+
+        function addFollowupQuestion(text = '') {
+            const questionId = `followup-q-${followupQuestions.length}`;
+            const questionItem = document.createElement('div');
+            questionItem.className = 'followup-question-item';
+            questionItem.innerHTML = `
+                <input type="text"
+                       class="followup-question-input"
+                       id="${questionId}"
+                       placeholder="e.g., How is your data currently structured in Teamcenter/Opcenter?"
+                       value="${text}">
+                <button class="remove-question-btn" onclick="removeFollowupQuestion('${questionId}')">Remove</button>
+            `;
+
+            document.getElementById('followup-questions-list').appendChild(questionItem);
+            followupQuestions.push({ id: questionId, text: text });
+
+            // Add event listener to update ranking when text changes
+            document.getElementById(questionId).addEventListener('input', function(e) {
+                const q = followupQuestions.find(q => q.id === questionId);
+                if (q) q.text = e.target.value;
+                updateRankingArea();
+            });
+
+            updateRankingArea();
+        }
+
+        function removeFollowupQuestion(questionId) {
+            followupQuestions = followupQuestions.filter(q => q.id !== questionId);
+            document.getElementById(questionId).parentElement.remove();
+            updateRankingArea();
+        }
+
+        function updateRankingArea() {
+            const validQuestions = followupQuestions.filter(q => {
+                const input = document.getElementById(q.id);
+                return input && input.value.trim().length > 0;
+            });
+
+            const rankCount = isAdvancedPath ? 10 : 3;
+            const questionsToRank = validQuestions.slice(0, rankCount);
+
+            if (questionsToRank.length === 0) {
+                document.getElementById('sortable-questions-list').innerHTML =
+                    '<div style="color: var(--deep-blue-40); text-align: center; padding: 24px;">Add questions above to rank them</div>';
+                return;
+            }
+
+            const html = questionsToRank.map((q, idx) => {
+                const text = document.getElementById(q.id)?.value || '';
+                return `
+                    <div class="ranked-question-item" draggable="true" data-question-id="${q.id}">
+                        <span class="drag-handle">⋮⋮</span>
+                        <span class="rank-number">${idx + 1}</span>
+                        <span class="rank-question-text">${text}</span>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('sortable-questions-list').innerHTML = html;
+
+            // Add drag and drop listeners
+            setupDragAndDrop();
+        }
+
+        function setupDragAndDrop() {
+            const items = document.querySelectorAll('.ranked-question-item');
+            let draggedItem = null;
+
+            items.forEach(item => {
+                item.addEventListener('dragstart', function() {
+                    draggedItem = this;
+                    setTimeout(() => this.classList.add('dragging'), 0);
+                });
+
+                item.addEventListener('dragend', function() {
+                    setTimeout(() => this.classList.remove('dragging'), 0);
+                    draggedItem = null;
+                    updateQuestionRanks();
+                });
+
+                item.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    const afterElement = getDragAfterElement(this.parentElement, e.clientY);
+                    if (afterElement == null) {
+                        this.parentElement.appendChild(draggedItem);
+                    } else {
+                        this.parentElement.insertBefore(draggedItem, afterElement);
+                    }
+                });
+            });
+        }
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.ranked-question-item:not(.dragging)')];
+
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        function updateQuestionRanks() {
+            const rankedItems = document.querySelectorAll('.ranked-question-item');
+            rankedItems.forEach((item, idx) => {
+                const rankNumber = item.querySelector('.rank-number');
+                rankNumber.textContent = idx + 1;
+            });
+
+            // Update rankedQuestions array
+            rankedQuestions = [...rankedItems].map(item => {
+                const questionId = item.getAttribute('data-question-id');
+                const question = followupQuestions.find(q => q.id === questionId);
+                return question;
+            }).filter(Boolean);
+        }
+
+        function captureAftermathData() {
+            updateQuestionRanks();
+            interviewData.aftermath = {
+                followupQuestions: followupQuestions.map(q => ({
+                    id: q.id,
+                    text: document.getElementById(q.id)?.value || ''
+                })).filter(q => q.text.trim().length > 0),
+                rankedQuestions: rankedQuestions.map((q, idx) => ({
+                    rank: idx + 1,
+                    text: document.getElementById(q.id)?.value || ''
+                }))
+            };
+        }
+
+        // =====================
+        // SUMMARY & EXPORT
+        // =====================
+
+        function generateSummary() {
+            captureAftermathData();
+            const p = interviewData.participant;
+            document.getElementById('summary-participant').innerHTML = `
+                <strong>${p.name || 'N/A'}</strong><br>
+                ${p.company || 'N/A'} | ${p.role || 'N/A'}<br>
+                Industry: ${p.industry || 'N/A'}<br>
+                Xcelerator: ${p.xceleratorProducts || 'N/A'}
+            `;
+
+            const problems = interviewData.selections['q5-problems'] || [];
+            document.getElementById('summary-maturity').innerHTML = `
+                <strong>${interviewData.maturity || 'Not selected'}</strong><br><br>
+                <em>Problems:</em> ${problems.join(', ') || 'None selected'}
+            `;
+
+            const feasibleNames = interviewData.selectedCards.feasible.map(id => capabilityCards.find(c => c.id === id)?.title).filter(Boolean);
+            document.getElementById('summary-feasible').innerHTML = feasibleNames.join('<br>') || 'None selected';
+
+            const impactNames = interviewData.selectedCards.impact.map(id => capabilityCards.find(c => c.id === id)?.title).filter(Boolean);
+            document.getElementById('summary-impact').innerHTML = impactNames.join('<br>') || 'None selected';
+
+            const frictionSummary = Object.entries(interviewData.frictionPoints)
+                .filter(([id, d]) => d.selected)
+                .map(([id, d]) => `${frictionCategories.find(c => c.id === id)?.title}: ${d.score}/5`);
+            document.getElementById('summary-friction').innerHTML = frictionSummary.join('<br>') || 'None selected';
+
+            const kpiMetrics = interviewData.selections['kpi-metrics'] || [];
+            const kpiValue = interviewData.selections['kpi-value'] || [];
+            document.getElementById('summary-kpi').innerHTML = `
+                <em>Metrics:</em> ${kpiMetrics.join(', ') || 'None'}<br>
+                <em>Value:</em> ${kpiValue.join(', ') || 'None'}<br>
+                <em>Baseline:</em> ${document.getElementById('kpi-baseline')?.value || 'N/A'}
+            `;
+
+            const advice = interviewData.selections['advice'] || [];
+            const quotes = document.getElementById('quotes')?.value || '';
+            const aftermathQuestions = interviewData.aftermath?.rankedQuestions || [];
+            const questionsHtml = aftermathQuestions.length > 0
+                ? aftermathQuestions.map(q => `${q.rank}. ${q.text}`).join('<br>')
+                : 'None';
+
+            document.getElementById('summary-quotes').innerHTML = `
+                <em>Advice:</em> ${advice.join(', ') || 'None'}<br><br>
+                <em>Quotes:</em> ${quotes || 'None captured'}<br><br>
+                <em>Top Follow-up Questions:</em><br>${questionsHtml}
+            `;
+        }
+
+        function exportToExcel() {
+            const getOther = (id) => document.getElementById(`${id}-other`)?.value || '';
+
+            const data = {
+                'Timestamp': interviewData.timestamp,
+                'Facilitator': interviewData.participant.facilitator,
+                'Name': interviewData.participant.name,
+                'Company': interviewData.participant.company,
+                'Role': interviewData.participant.role,
+                'Industry': interviewData.participant.industry,
+                'Xcelerator': interviewData.participant.xceleratorProducts,
+                'AI Maturity': interviewData.maturity,
+                'Role Involvement': (interviewData.selections['q1-role'] || []).join('; '),
+                'Role Other': getOther('q1-role'),
+                'Value Chain': (interviewData.selections['q2-valuechain'] || []).join('; '),
+                'Current AI': (interviewData.selections['q4-currentai'] || []).join('; '),
+                'Business Problems': (interviewData.selections['q5-problems'] || []).join('; '),
+                'Hurdles': (interviewData.selections['q6-hurdles'] || []).join('; '),
+                'Feasible Cards': interviewData.selectedCards.feasible.map(id => capabilityCards.find(c => c.id === id)?.title).join('; '),
+                'Impact Cards': interviewData.selectedCards.impact.map(id => capabilityCards.find(c => c.id === id)?.title).join('; '),
+                'Matrix Placement': Object.entries(interviewData.matrixPlacement).map(([id, q]) => `${capabilityCards.find(c => c.id === parseInt(id))?.title}: ${q}`).join('; '),
+                'Gap Analysis': (interviewData.selections['gap-analysis'] || []).join('; '),
+                'Barriers': (interviewData.selections['barriers-main'] || []).join('; '),
+                'Barrier Mitigation': (interviewData.selections['barriers-mitigation'] || []).join('; '),
+                'Vote 1': capabilityCards.find(c => c.id === parseInt(document.getElementById('vote-1')?.value))?.title || '',
+                'Vote 1 Reason': (interviewData.selections['vote-1-reason'] || []).join('; '),
+                'Vote 2': capabilityCards.find(c => c.id === parseInt(document.getElementById('vote-2')?.value))?.title || '',
+                'Vote 2 Reason': (interviewData.selections['vote-2-reason'] || []).join('; '),
+                'Vote 3': capabilityCards.find(c => c.id === parseInt(document.getElementById('vote-3')?.value))?.title || '',
+                'Vote 3 Reason': (interviewData.selections['vote-3-reason'] || []).join('; '),
+                'Deep Dive Use Case': document.getElementById('deepdive-usecase')?.value || document.getElementById('deepdive-usecase-other')?.value || '',
+                'Friction Points': Object.entries(interviewData.frictionPoints).filter(([id, d]) => d.selected).map(([id, d]) => `${frictionCategories.find(c => c.id === id)?.title}: ${d.score}/5`).join('; '),
+                'Friction Mitigation': (interviewData.selections['friction-mitigation'] || []).join('; '),
+                'KPI Metrics': (interviewData.selections['kpi-metrics'] || []).join('; '),
+                'KPI Value': (interviewData.selections['kpi-value'] || []).join('; '),
+                'KPI Time': (interviewData.selections['kpi-time'] || []).join('; '),
+                'KPI Baseline': document.getElementById('kpi-baseline')?.value || '',
+                'Magic Wand': (interviewData.selections['magic-wand'] || []).join('; '),
+                'Advice': (interviewData.selections['advice'] || []).join('; '),
+                'Success Definition': (interviewData.selections['success-definition'] || []).join('; '),
+                'Quotes': document.getElementById('quotes')?.value || '',
+                'Follow-up Questions (All)': (interviewData.aftermath?.followupQuestions || []).map(q => q.text).join('; '),
+                'Top Ranked Questions': (interviewData.aftermath?.rankedQuestions || []).map(q => `${q.rank}. ${q.text}`).join('; ')
+            };
+
+            const headers = Object.keys(data);
+            const values = Object.values(data).map(v => `"${String(v).replace(/"/g, '""')}"`);
+            const csv = headers.join(',') + '\n' + values.join(',');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `AI_Interview_${interviewData.participant.company || 'Unknown'}_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+
+        function startNewInterview() {
+            if (confirm('Start a new interview? Current data will be lost if not exported.')) {
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
