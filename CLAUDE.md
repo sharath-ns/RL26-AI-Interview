@@ -132,6 +132,7 @@ The materials are designed to capture:
 3. **KPI/ROI translation** — how customers measure and justify AI investments
 4. **Maturity patterns** — differences between early-stage exploration vs. scaling deployments
 
+
 ### Output Standardization
 
 When analyzing or extending this work, maintain consistent capture of:
@@ -220,3 +221,10 @@ When analyzing or extending this work, maintain consistent capture of:
 - **Analysis** - Analyze the response from the intervieweee and identify 15 questions to follow-up to help us identify their current challenges, barriers and AI opportunities
 -  **Arrangement** - Rank the top 10 questions
 
+
+
+## Feedback from Sandhya
+-  **Piece meal** the problem space
+-  **Drill down** into one of the capabilities
+-  **Use layer**ing to udnerstand the pain point (ex. Basic like agents, workflows etc., to Advanced like observability, evals etc.,)
+-  
