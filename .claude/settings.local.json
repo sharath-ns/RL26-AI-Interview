@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.siemens.com)",
+      "WebFetch(domain:www.sw.siemens.com)",
+      "WebFetch(domain:www.plm.automation.siemens.com)",
+      "Bash(python3 -c ' *)",
+      "Bash(pip install *)",
+      "Bash(unzip -p \"Research Plan template for Realize Live.docx\" word/document.xml)",
+      "Bash(sed 's/<[^>]*>//g')",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(gh --version)"
+    ]
+  }
+}
